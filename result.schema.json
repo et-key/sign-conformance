@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sign-conformance-result-v1-draft",
+  "title": "Sign conformance result v1 draft",
+  "type": "object",
+  "required": ["kind", "run_id", "manifest_release", "gate", "scope_definitions", "runner", "environment", "reproducibility", "entries"],
+  "properties": {
+    "kind": {"const": "result"},
+    "run_id": {"type": "string"},
+    "manifest_release": {"type": "string"},
+    "gate": {"type": "string"},
+    "scope_definitions": {"type": "object", "additionalProperties": {"type": "object", "required": ["version", "definition_sha256"], "properties": {"version": {"type": "string"}, "definition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "additionalProperties": false}},
+    "runner": {"type": "object", "required": ["name", "revision", "adapter_revision"], "properties": {"name": {"type": "string"}, "revision": {"type": "string"}, "adapter_revision": {"type": "string"}}, "additionalProperties": false},
+    "environment": {"type": "object"},
+    "reproducibility": {"type": "object", "required": ["status", "missing"], "properties": {"status": {"enum": ["verified", "unverified"]}, "missing": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "entries": {"type": "array", "items": {"type": "object", "required": ["case_id", "source_sha256", "outcome", "values", "notices", "diagnostics"], "properties": {"case_id": {"type": "string"}, "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "outcome": {"enum": ["ok", "refused", "unsupported", "error", "missing"]}, "values": {"type": ["array", "null"]}, "notices": {"type": ["array", "null"]}, "diagnostics": {"type": ["array", "null"]}, "refusal": {"type": ["object", "null"]}}, "additionalProperties": false}}
+  },
+  "additionalProperties": false
+}

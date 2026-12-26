@@ -1,0 +1,736 @@
+{
+  "$defs": {
+    "case": {
+      "additionalProperties": false,
+      "properties": {
+        "copy_tier": {
+          "enum": [
+            "short-excerpt",
+            "ruling-transcription",
+            "synthesized",
+            "bundled"
+          ]
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "original_record": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/rule"
+          },
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "supersedes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "license_status": {
+          "enum": [
+            "unconfirmed",
+            "confirmed",
+            "not-applicable"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "source_sha256",
+        "copy_tier",
+        "origin",
+        "rules",
+        "supersedes",
+        "license_status"
+      ],
+      "type": "object"
+    },
+    "observation": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "int"
+            },
+            "value": {
+              "pattern": "^-?(0|[1-9][0-9]*)$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "unit"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/observation"
+              },
+              "type": "array",
+              "minItems": 2
+            },
+            "type": {
+              "const": "seq"
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "factors": {
+              "items": {
+                "$ref": "#/$defs/observation"
+              },
+              "type": "array",
+              "minItems": 2
+            },
+            "type": {
+              "const": "product"
+            }
+          },
+          "required": [
+            "type",
+            "factors"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "origin": {
+      "additionalProperties": false,
+      "properties": {
+        "blob_sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "format": "date",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generation": {
+          "enum": [
+            "alpha",
+            "alpha1",
+            "alpha2",
+            "core0.2",
+            "documents",
+            "ruling",
+            "synthesized",
+            "adopted-summary"
+          ]
+        },
+        "lines": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ref": {
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "verbatim",
+            "shortened",
+            "whitespace-adjusted",
+            "synthesized",
+            "extracted"
+          ]
+        },
+        "transform_note": {
+          "type": "string"
+        },
+        "verified": {
+          "enum": [
+            "static",
+            "execution",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "generation",
+        "path",
+        "lines",
+        "blob_sha",
+        "excerpt_sha256",
+        "date",
+        "transform",
+        "transform_note",
+        "verified"
+      ],
+      "type": "object"
+    },
+    "rule": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "undecided"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "expect"
+                  ]
+                },
+                {
+                  "required": [
+                    "relation"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "decided"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "expect"
+                ]
+              },
+              {
+                "required": [
+                  "relation"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "current"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "const": "decided"
+              },
+              "authority": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not-assessed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "const": "undecided"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "value"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expect": {
+                "required": [
+                  "values"
+                ],
+                "not": {
+                  "required": [
+                    "refusal"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "refusal"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expect": {
+                "required": [
+                  "refusal"
+                ],
+                "not": {
+                  "required": [
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "enum": [
+                  "grouping",
+                  "notice"
+                ]
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "expect"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "notice"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "const": "undecided"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "authority": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ruling",
+              "formal-document",
+              "implementation-measurement",
+              "adopted-summary",
+              "discussion-question"
+            ]
+          }
+        },
+        "coverage": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decision": {
+          "enum": [
+            "decided",
+            "undecided"
+          ]
+        },
+        "expect": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/observation"
+              }
+            },
+            "refusal": {
+              "type": "object",
+              "required": [
+                "stage",
+                "reason",
+                "line"
+              ],
+              "properties": {
+                "stage": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "inherit_case_origin": {
+          "type": "boolean"
+        },
+        "item": {
+          "enum": [
+            "value",
+            "grouping",
+            "notice",
+            "refusal"
+          ]
+        },
+        "origins": {
+          "items": {
+            "$ref": "#/$defs/origin"
+          },
+          "type": "array"
+        },
+        "relation": {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "value"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "case_id",
+            "items"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "draft",
+            "archived",
+            "not-assessed"
+          ]
+        },
+        "why": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "item",
+        "status",
+        "decision",
+        "authority",
+        "origins",
+        "coverage",
+        "why"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "sign-conformance-manifest-v1-draft",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/case"
+      },
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date",
+      "type": "string"
+    },
+    "kind": {
+      "const": "manifest"
+    },
+    "principle": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "provenance_refs": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "branch",
+          "commit",
+          "retrieved_at"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "release": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "required": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "case_id",
+            "item"
+          ],
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "item": {
+              "enum": [
+                "value",
+                "grouping",
+                "notice",
+                "refusal"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "scopes": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "definition_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "observation_schema": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "authority_origins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/origin"
+            }
+          }
+        },
+        "required": [
+          "version",
+          "definition",
+          "authority",
+          "observation_schema",
+          "definition_sha256",
+          "authority_origins"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "claim",
+          "mode",
+          "required_scopes"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "required_scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "mode": {
+            "enum": [
+              "record",
+              "pass"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "release",
+    "created_at",
+    "principle",
+    "provenance_refs",
+    "scopes",
+    "required",
+    "cases",
+    "schema_sha256",
+    "gates"
+  ],
+  "title": "Sign conformance manifest v1 draft",
+  "type": "object"
+}

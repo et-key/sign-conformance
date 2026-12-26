@@ -1,0 +1,171 @@
+{
+  "run_id": "cross-6c13c3a070d2-8335f5339292",
+  "checks": [
+    {
+      "case_id": "C1",
+      "source_sha256": "6664037aa734ce174278de4bb97ba9c227d05f122c4636ca8f7faf0be5825d8b",
+      "full_sha256": "e1e3ad68fded9101be8ee895cdb01c8c9dedee081329da5ed87f080edb42c961",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "int",
+            "value": "0"
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "C2",
+      "source_sha256": "bca63a59d1d6fb59269ce6ed4f0f6bb9a5b6d383e77f56d186cc22c577e8b4ca",
+      "full_sha256": "b06f916b39d6d9b855bbc02819c4f07306457966a7706e6bf723aae16d0767c1",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "unit"
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "U1",
+      "source_sha256": "ca3704aa0b06f5954c79ee837faa152d84d6b2d42838f0637a15eda8337dbdce",
+      "full_sha256": "b77d16a1478e5577595238e5c8b0cb17f228cf69488614b0cea85db98d51f6c5",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "unit"
+          }
+        ],
+        "notices": [],
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "reason": "name-undefined",
+            "line": 8
+          }
+        ]
+      },
+      "equal": true
+    },
+    {
+      "case_id": "R1",
+      "source_sha256": "b7779a1ed2ae8ea7d5d31c8fae5e982203ef29ebcbbedda702ada5fd6a96b73c",
+      "full_sha256": "b1043e499cf13861c71f4bf47b81b523e33035d09c789b6fa4cf29bb70430778",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "int",
+            "value": "-1"
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "R2",
+      "source_sha256": "4976c310c4e6abe6ba3db1e6128874b9f6a31c2cce210dc8961364e8d9820734",
+      "full_sha256": "f78e0c23e6a61ad439e2d61695841e82421f1b4c006f9b84cf2cf0465ab4eb9b",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "seq",
+            "items": [
+              {
+                "type": "int",
+                "value": "3"
+              },
+              {
+                "type": "int",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "P1",
+      "source_sha256": "afbae3c434ace196417a46e9bdcfe533e9163ce64e77b0509da67e13ee86f576",
+      "full_sha256": "66496d16088065560435f9a70c3dcef065ca9e0fd9304e6159b421aee0c8292c",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "int",
+            "value": "6"
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "U2",
+      "source_sha256": "7ac5d058e552eab30ae6e38d6417a335dd129a63b7840ccf140fdc3cd944ebb6",
+      "full_sha256": "5a9c1ad8d7f0fd3b96eeec6c75a9205ab55bb0aad23e470a6f415328f00f7b87",
+      "full": {
+        "values": null,
+        "notices": null,
+        "diagnostics": null,
+        "outcome": "refused",
+        "refusal": {
+          "stage": "read",
+          "reason": "void-written",
+          "line": 8
+        }
+      },
+      "equal": true
+    },
+    {
+      "case_id": "H1",
+      "source_sha256": "2e3c83164ae42fcb47526818c112a323701fb0372d64431566e8f22b6baa293c",
+      "full_sha256": "6d5fd85026db91915ba976f49c94320397d893521ea09583525cd521554cbf39",
+      "full": {
+        "outcome": "ok",
+        "values": [
+          {
+            "type": "int",
+            "value": "6"
+          }
+        ],
+        "notices": [],
+        "diagnostics": []
+      },
+      "equal": true
+    },
+    {
+      "case_id": "H2",
+      "source_sha256": "d4bea06e0f755781da4ebc7141b2647a64383a7da2efbfe6534c348c19c0ad28",
+      "full_sha256": "993a944c9f4fac78c13275e91873e46c30241422d165c27d51adf7e5e58c76af",
+      "full": {
+        "values": null,
+        "notices": null,
+        "diagnostics": [
+          {
+            "reason": "interpret-not-yet",
+            "line": 8
+          }
+        ],
+        "outcome": "unsupported"
+      },
+      "equal": true
+    }
+  ]
+}

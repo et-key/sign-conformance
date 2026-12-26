@@ -1,0 +1,21 @@
+{
+  "alpha1/javascript/errors.js": "c6873c6931a7f511766bf58c56a9213a70ec47b3",
+  "alpha1/javascript/interpret.js": "a5e8061aa18bc5e99e9ce6775e39db5b9df57acf",
+  "alpha1/javascript/lexer.js": "b9d4510677f54326a0089e057810b09a566c1d3f",
+  "alpha1/javascript/operator_table.js": "97ed4348e85ac70c1affc63a7d03a6adea08d3fd",
+  "alpha1/javascript/package.json": "b705492952984848a36f6ca507cdd15e9382c676",
+  "alpha1/javascript/resolve.js": "1876f7ea7635d483da2f08f9bc6d7df16ffff177",
+  "alpha1/javascript/sign.pegjs": "e2c38d7e1ddb3600a32811a624db0723dded116c",
+  "alpha2/javascript/errors.js": "c6873c6931a7f511766bf58c56a9213a70ec47b3",
+  "alpha2/javascript/interpret.js": "a5e8061aa18bc5e99e9ce6775e39db5b9df57acf",
+  "alpha2/javascript/lexer.js": "5aa9cd74fe799b1d8ef153441192f19272989a49",
+  "alpha2/javascript/operator_table.js": "b2be0b2d0880788011039c4a463c2f32480e01a2",
+  "alpha2/javascript/package.json": "afa5f4ca4e1e1ca8048c877d5e3cb2562976b642",
+  "alpha2/javascript/resolve.js": "26ce424bde7b99cdfd38f3b9cc8f2237e74d43b2",
+  "alpha2/javascript/sign.pegjs": "8c88eab4ae8a13b3a9af828609686d5765577690",
+  "experimental/core0.2/package.json": "9db2387cf4808eb716f8dac094e2522abf22eda5",
+  "experimental/core0.2/src/evaluate.ts": "429fd5219f8595c5d37a6320936d3833b18904e5",
+  "experimental/core0.2/src/operators.ts": "e5b26c4194513995cdae80a2d67a76bd2a22b7e9",
+  "experimental/core0.2/src/syntax.ts": "d60a70abb5bcc4504ec06d1befff7c63aa0cd4ee",
+  "experimental/core0.2/tsconfig.json": "e1b42b51c2fe18db6f2ed6388197e6190b09c1da"
+}

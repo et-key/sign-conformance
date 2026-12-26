@@ -1,0 +1,80 @@
+{
+  "kind": "observation-only",
+  "manifest_release": "2026-12-26-cross-v1",
+  "run_id": "cross-6c13c3a070d2-8335f5339292",
+  "read": [
+    {
+      "case_id": "B1",
+      "display": [
+        "(construct [1 2] [3 < 4])"
+      ],
+      "diagnostics": []
+    },
+    {
+      "case_id": "B1-explicit",
+      "display": [
+        "(construct [1 2] [3 < 4])"
+      ],
+      "diagnostics": []
+    }
+  ],
+  "runner": {
+    "name": "alpha2",
+    "revision": "8335f5339292003abc8b9bbc941d2423d43fa622",
+    "adapter_revision": "6c13c3a070d2a2e750824dfda73a816be28592e4"
+  },
+  "environment": {
+    "os": "linux",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "lock_sha256": "bbd3e2c296c95ca1f1c4d9c186325b0c1a309f9346e4a7f0422712f22fb4094e",
+    "adapter_sha256": "01362662651c51d71c74a8d5227b0c6aa55e8b07dd663b915a69758e3f377850",
+    "artifacts": {
+      "alpha1/javascript/parser.js": "1e07dea611df3b8efef130d37c5f5054424f3ace6331451287d04ceb42e3c316",
+      "alpha2/javascript/parser.js": "2d0c4de7f881625772d73dd5734e235b61a779f22fda443318133cfcf778b785",
+      "experimental/core0.2/dist/src/evaluate.js": "008f184969234b402f2752f526c958435e92bfcf3b07ef3b2a497b02ff528fdb",
+      "experimental/core0.2/dist/src/operators.js": "a28e0b1e75b9d4a6f89beb8570cd141d268fdcda5b13e3a00aeded10dba33fa2",
+      "experimental/core0.2/dist/src/syntax.js": "c8e513d3ae808f04aa39dfea392ebe8286bcbe5daf21812608883bc33488731d"
+    },
+    "build": [
+      "npm ci --ignore-scripts",
+      "(cd alpha1/javascript && npm run build:parser)",
+      "(cd alpha2/javascript && npm run build:parser)",
+      "(cd experimental/core0.2 && ../../node_modules/.bin/tsc)"
+    ],
+    "command": "node adapter/run.mjs ROOT OUTPUT 6c13c3a070d2a2e750824dfda73a816be28592e4 $(npm --version) BASELINE"
+  },
+  "reproducibility": {
+    "status": "verified",
+    "missing": []
+  },
+  "entries": [
+    {
+      "case_id": "B1",
+      "source_sha256": "2e279c43b0734d13f6e731f83327711316739f42838a18440a03195a268f68cc",
+      "values": null,
+      "notices": null,
+      "diagnostics": [
+        {
+          "reason": "interpret-not-yet",
+          "line": 1
+        }
+      ],
+      "outcome": "unsupported"
+    },
+    {
+      "case_id": "B1-explicit",
+      "source_sha256": "9109ff9cceaa52ad99df1dd4fb3f1e84c734c8ebd778d4c747f79c7a7afa56b3",
+      "values": null,
+      "notices": null,
+      "diagnostics": [
+        {
+          "reason": "interpret-not-yet",
+          "line": 1
+        }
+      ],
+      "outcome": "unsupported"
+    }
+  ]
+}

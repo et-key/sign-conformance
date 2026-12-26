@@ -1,0 +1,1640 @@
+{
+  "kind": "manifest-mutation-tests",
+  "version": "1",
+  "base": "releases/2026-12-26-example.json",
+  "principle": "構造だけが正しい。validatorは散文ではなく、この変異集をすべて拒否しなければならない。",
+  "cases": [
+    {
+      "id": "M01",
+      "title": "decidedなのにexpectもrelationも無い",
+      "operations": [
+        {
+          "op": "remove",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "expect"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "decided-without-expect-or-relation"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "undecidedにexpectがある",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "int",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "undecided-with-expect"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "currentなのにundecided",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "undecided"
+        },
+        {
+          "op": "remove",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "expect"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "status-decision-matrix"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "not-assessedなのにdecided",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "not-assessed"
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "status-decision-matrix"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "未定義scope参照",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "scope"
+          ],
+          "value": "missing-scope"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "unknown-scope"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "noticeにexpect.values",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            1,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            1,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "int",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "item-expect-shape",
+        "notice-decided"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "valueにexpect.refusal",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "refusal": {
+              "stage": "read",
+              "reason": "x",
+              "line": 1
+            }
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "item-expect-shape"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "case ID重複",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            1,
+            "id"
+          ],
+          "value": "C1"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "duplicate-case-id"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "required case欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "required",
+            "cross-v1",
+            0,
+            "case_id"
+          ],
+          "value": "NOPE"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "required-case-missing"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "required itemのrule欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "required",
+            "cross-v1",
+            0,
+            "item"
+          ],
+          "value": "refusal"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "required-rule-missing"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "origin ref欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "origin",
+            "ref"
+          ],
+          "value": "missing-ref"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "unknown-origin-ref"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "relation case欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "NOPE",
+            "items": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "relation-case-missing"
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "relation自己参照",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "B1",
+            "items": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "relation-self-reference"
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "supersedes先欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "supersedes"
+          ],
+          "value": [
+            "NOPE"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "supersedes-missing"
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "supersedes自己参照",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "supersedes"
+          ],
+          "value": [
+            "C1"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "supersedes-self-reference"
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "copy_tierとtransform不整合",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "copy_tier"
+          ],
+          "value": "synthesized"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "copy-tier-transform-mismatch"
+      ]
+    },
+    {
+      "id": "M17",
+      "title": "空seq expect",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            2,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "seq",
+                "items": []
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "empty-or-singleton-observation"
+      ]
+    },
+    {
+      "id": "M18",
+      "title": "単独seq expect",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            2,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "seq",
+                "items": [
+                  {
+                    "type": "int",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "empty-or-singleton-observation"
+      ]
+    },
+    {
+      "id": "M19",
+      "title": "definition_sha256不一致",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "scopes",
+            "cross-v1",
+            "definition_sha256"
+          ],
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "definition-hash-mismatch"
+      ]
+    },
+    {
+      "id": "M20",
+      "title": "schema_sha256不一致",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "schema_sha256"
+          ],
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "schema-hash-mismatch"
+      ]
+    },
+    {
+      "id": "M21",
+      "title": "source_sha256不一致",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source_sha256"
+          ],
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "source-hash-mismatch"
+      ]
+    },
+    {
+      "id": "M22",
+      "title": "authority自由文字列",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "authority"
+          ],
+          "value": [
+            "someone-said"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "authority-enum"
+      ]
+    },
+    {
+      "id": "M23",
+      "title": "generation自由文字列",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "origin",
+            "generation"
+          ],
+          "value": "alpha999"
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": true,
+      "allowed_error_codes": [
+        "generation-enum"
+      ]
+    },
+    {
+      "id": "M24",
+      "title": "gate required scope欠落",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "gates",
+            "sign-c-cross-v1",
+            "required_scopes"
+          ],
+          "value": [
+            "missing-scope"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "caught_by_json_schema": false,
+      "allowed_error_codes": [
+        "gate-scope-missing"
+      ]
+    },
+    {
+      "id": "M25",
+      "title": "同一case内に同じscope,itemの矛盾rule",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            1
+          ],
+          "value": {
+            "scope": "cross-v1",
+            "item": "value",
+            "status": "current",
+            "decision": "decided",
+            "authority": [
+              "formal-document"
+            ],
+            "origins": [
+              {
+                "ref": "sign-main-8335f53",
+                "generation": "alpha1",
+                "path": "alpha1/docs/value_spec.md",
+                "lines": [
+                  93,
+                  100
+                ],
+                "blob_sha": "5e34aa7ec4ccc6576cc5ba3fdaa3e90464d8de2b",
+                "excerpt_sha256": "f9c8dd5d32cc5f6b508f4cbcf9057aaa2b0fa127c58d771dd114a2e8b0c0557a",
+                "date": null,
+                "transform": "extracted",
+                "transform_note": "V6比べ",
+                "verified": "static"
+              }
+            ],
+            "inherit_case_origin": false,
+            "coverage": [
+              "V6",
+              "zero-witness"
+            ],
+            "why": "比較成功時は左辺の0が値として返り、0は偽ではない。",
+            "expect": {
+              "values": [
+                {
+                  "type": "int",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "duplicate-rule"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M26",
+      "title": "requiredなのにdraft",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "draft"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "required-not-current"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M27",
+      "title": "required scope未定義",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "required",
+            "missing-scope"
+          ],
+          "value": [
+            {
+              "case_id": "C1",
+              "item": "value"
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "required-scope-missing"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M28",
+      "title": "gate required_scopes空",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "gates",
+            "sign-c-cross-v1",
+            "required_scopes"
+          ],
+          "value": []
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "gate-scope-empty"
+      ],
+      "caught_by_json_schema": true
+    },
+    {
+      "id": "M29",
+      "title": "expect.values空配列",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "expect",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "empty-values"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M30",
+      "title": "origin.lines逆順",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "origin",
+            "lines"
+          ],
+          "value": [
+            92,
+            91
+          ]
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "origin-lines-order"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M31",
+      "title": "来歴なしrule",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "origins"
+          ],
+          "value": []
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "inherit_case_origin"
+          ],
+          "value": false
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "rule-origin-missing"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M32",
+      "title": "継承と明示origin二重",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "inherit_case_origin"
+          ],
+          "value": true
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "rule-origin-double"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M33",
+      "title": "同じsourceで別ID",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            5
+          ],
+          "value": {
+            "id": "C1-copy",
+            "source": "0 < 5",
+            "source_sha256": "6664037aa734ce174278de4bb97ba9c227d05f122c4636ca8f7faf0be5825d8b",
+            "copy_tier": "short-excerpt",
+            "original_record": null,
+            "origin": {
+              "ref": "sign-main-8335f53",
+              "generation": "alpha1",
+              "path": "alpha1/javascript/test/interpret.test.js",
+              "lines": [
+                91,
+                92
+              ],
+              "blob_sha": "4f10cfa4c02cac9a194187869fdf2b31779e0387",
+              "excerpt_sha256": "dd3b7f3f49afaae7e4cac5a5904ddb342f95328d0632adb267c41d0283802d4e",
+              "date": "2026-10-27",
+              "transform": "shortened",
+              "transform_note": "STD 7行を除外",
+              "verified": "static"
+            },
+            "rules": [
+              {
+                "scope": "cross-v1",
+                "item": "value",
+                "status": "current",
+                "decision": "decided",
+                "authority": [
+                  "formal-document"
+                ],
+                "origins": [
+                  {
+                    "ref": "sign-main-8335f53",
+                    "generation": "alpha1",
+                    "path": "alpha1/docs/value_spec.md",
+                    "lines": [
+                      93,
+                      100
+                    ],
+                    "blob_sha": "5e34aa7ec4ccc6576cc5ba3fdaa3e90464d8de2b",
+                    "excerpt_sha256": "f9c8dd5d32cc5f6b508f4cbcf9057aaa2b0fa127c58d771dd114a2e8b0c0557a",
+                    "date": null,
+                    "transform": "extracted",
+                    "transform_note": "V6比べ",
+                    "verified": "static"
+                  }
+                ],
+                "inherit_case_origin": false,
+                "coverage": [
+                  "V6",
+                  "zero-witness"
+                ],
+                "why": "比較成功時は左辺の0が値として返り、0は偽ではない。",
+                "expect": {
+                  "values": [
+                    {
+                      "type": "int",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            ],
+            "supersedes": [],
+            "license_status": "unconfirmed"
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "duplicate-source"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M34",
+      "title": "source末尾改行",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source"
+          ],
+          "value": "0 < 5\n"
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source_sha256"
+          ],
+          "value": "85230d8b52d2a13eba2960b4e943c571ff213ad7b08634bb0294f2dd429b91d4"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "source-trailing-newline"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M35",
+      "title": "coverage空配列",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "coverage"
+          ],
+          "value": []
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "coverage-empty"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M36",
+      "title": "ruling authorityとsynthesized origin不整合",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            1,
+            "origin",
+            "generation"
+          ],
+          "value": "synthesized"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "authority-origin-mismatch"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M37",
+      "title": "relation循環",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "value"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            1
+          ],
+          "value": {
+            "scope": "read-alpha2-core02-v1",
+            "item": "grouping",
+            "status": "draft",
+            "decision": "decided",
+            "authority": [
+              "formal-document"
+            ],
+            "origins": [],
+            "inherit_case_origin": true,
+            "coverage": [
+              "cycle"
+            ],
+            "why": "循環検査用",
+            "relation": {
+              "case_id": "B1",
+              "items": [
+                "value"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "relation-cycle"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M38",
+      "title": "superseded caseがrequiredに残る",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            1,
+            "supersedes"
+          ],
+          "value": [
+            "C1"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "superseded-required"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M39",
+      "title": "excerpt_sha256不一致",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            4,
+            "origin",
+            "excerpt_sha256"
+          ],
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "excerpt-hash-mismatch"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M40",
+      "title": "linesがあるのにexcerpt_sha256 null",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            4,
+            "origin",
+            "excerpt_sha256"
+          ],
+          "value": null
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "excerpt-hash-missing"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M41",
+      "title": "required項目がundecided",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "draft"
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "undecided"
+        },
+        {
+          "op": "remove",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "expect"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "required-undecided"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M42",
+      "title": "required項目がarchived",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "archived"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "required-archived"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M43",
+      "title": "relation itemsがvalue以外",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "notice"
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "relation-items"
+      ],
+      "caught_by_json_schema": true
+    },
+    {
+      "id": "M44",
+      "title": "groupingでexpectとrelation両方",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "value"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "int",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "grouping-expect-and-relation"
+      ],
+      "caught_by_json_schema": true
+    },
+    {
+      "id": "M45",
+      "title": "path nullなのにlinesがある",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "origin",
+            "path"
+          ],
+          "value": null
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "origin-path-lines-mismatch"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M46",
+      "title": "空source",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source"
+          ],
+          "value": ""
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source_sha256"
+          ],
+          "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "source-empty"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M47",
+      "title": "sourceにCR混入",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source"
+          ],
+          "value": "0 < 5\r"
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            0,
+            "source_sha256"
+          ],
+          "value": "0bd8dae67dda052cf40cfb559b64001b170ca3e6931b9cbdf1099e38752eb457"
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "source-cr"
+      ],
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "M48",
+      "title": "入れ子空seq",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            2,
+            "rules",
+            0,
+            "expect"
+          ],
+          "value": {
+            "values": [
+              {
+                "type": "seq",
+                "items": [
+                  {
+                    "type": "seq",
+                    "items": []
+                  },
+                  {
+                    "type": "int",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "empty-or-singleton-observation"
+      ],
+      "caught_by_json_schema": true
+    },
+    {
+      "id": "M49",
+      "title": "required重複",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "required",
+            "cross-v1",
+            3
+          ],
+          "value": {
+            "case_id": "C1",
+            "item": "value"
+          }
+        }
+      ],
+      "expected": "reject",
+      "allowed_error_codes": [
+        "required-duplicate"
+      ],
+      "caught_by_json_schema": false
+    }
+  ],
+  "base_sha256": "7439c6ca513f5163bec25d9d6ab927f57b237ccd51a7852d7ddcc945d9164b2f",
+  "positive_cases": [
+    {
+      "id": "P01",
+      "title": "archived+decided+expectは通る",
+      "operations": [
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            5
+          ],
+          "value": {
+            "id": "C1-archived",
+            "source": "0 < 6",
+            "source_sha256": "811151443d17d003dcc06d7e59fda8e2c7e975ca1965766553a43ff90ab7c6a9",
+            "copy_tier": "short-excerpt",
+            "original_record": null,
+            "origin": {
+              "ref": "sign-main-8335f53",
+              "generation": "alpha1",
+              "path": "alpha1/javascript/test/interpret.test.js",
+              "lines": [
+                91,
+                92
+              ],
+              "blob_sha": "4f10cfa4c02cac9a194187869fdf2b31779e0387",
+              "excerpt_sha256": "dd3b7f3f49afaae7e4cac5a5904ddb342f95328d0632adb267c41d0283802d4e",
+              "date": "2026-10-27",
+              "transform": "shortened",
+              "transform_note": "STD 7行を除外",
+              "verified": "static"
+            },
+            "rules": [
+              {
+                "scope": "cross-v1",
+                "item": "value",
+                "status": "archived",
+                "decision": "decided",
+                "authority": [
+                  "formal-document"
+                ],
+                "origins": [
+                  {
+                    "ref": "sign-main-8335f53",
+                    "generation": "alpha1",
+                    "path": "alpha1/docs/value_spec.md",
+                    "lines": [
+                      93,
+                      100
+                    ],
+                    "blob_sha": "5e34aa7ec4ccc6576cc5ba3fdaa3e90464d8de2b",
+                    "excerpt_sha256": "f9c8dd5d32cc5f6b508f4cbcf9057aaa2b0fa127c58d771dd114a2e8b0c0557a",
+                    "date": null,
+                    "transform": "extracted",
+                    "transform_note": "V6比べ",
+                    "verified": "static"
+                  }
+                ],
+                "inherit_case_origin": false,
+                "coverage": [
+                  "V6",
+                  "zero-witness"
+                ],
+                "why": "比較成功時は左辺の0が値として返り、0は偽ではない。",
+                "expect": {
+                  "values": [
+                    {
+                      "type": "int",
+                      "value": "0"
+                    }
+                  ]
+                }
+              }
+            ],
+            "supersedes": [],
+            "license_status": "unconfirmed"
+          }
+        }
+      ],
+      "expected": "accept",
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "P02",
+      "title": "draft+decided必須外は通る",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "expected": "accept",
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "P03",
+      "title": "not-assessed+undecidedは通る",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "not-assessed"
+        }
+      ],
+      "expected": "accept",
+      "caught_by_json_schema": false
+    },
+    {
+      "id": "P04",
+      "title": "relation付きgrouping decidedは通る",
+      "operations": [
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "status"
+          ],
+          "value": "current"
+        },
+        {
+          "op": "replace",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "decision"
+          ],
+          "value": "decided"
+        },
+        {
+          "op": "add",
+          "path": [
+            "cases",
+            3,
+            "rules",
+            0,
+            "relation"
+          ],
+          "value": {
+            "case_id": "C1",
+            "items": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "expected": "accept",
+      "caught_by_json_schema": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "result-mutation-tests",
+  "version": "1",
+  "principle": "構造だけが正しい。resultは実測記録であり、期待値へ昇格させない。",
+  "cases": [
+    {"id": "R01", "title": "manifestに無いgate名", "expected": "reject"},
+    {"id": "R02", "title": "scope_definitions空", "expected": "reject"},
+    {"id": "R03", "title": "reproducibility verifiedなのにmissing非空", "expected": "reject"},
+    {"id": "R04", "title": "outcome okなのにvalues null", "expected": "reject"},
+    {"id": "R05", "title": "noticesに数値や任意オブジェクト", "expected": "reject-or-collect-only-with-schema"},
+    {"id": "R06", "title": "refusalが任意オブジェクト", "expected": "reject"},
+    {"id": "R07", "title": "未知case entry", "expected": "reject"}
+  ]
+}

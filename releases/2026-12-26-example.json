@@ -1,0 +1,448 @@
+{
+  "kind": "manifest",
+  "schema_version": "1.0.0-draft",
+  "release": "2026-12-26-example",
+  "created_at": "2026-12-26",
+  "principle": "構造だけが正しい。manifestは真理そのものではなく、期待値と来歴の台帳である。見本releaseは公認や公開を意味しない。",
+  "provenance_refs": {
+    "sign-main-8335f53": {
+      "repo": "Sign",
+      "branch": "main",
+      "commit": "8335f5339292003abc8b9bbc941d2423d43fa622",
+      "retrieved_at": "2026-12-26"
+    },
+    "discussion-308": {
+      "repo": "Sign",
+      "branch": null,
+      "commit": null,
+      "retrieved_at": "2026-12-26"
+    }
+  },
+  "scopes": {
+    "cross-v1": {
+      "version": "2",
+      "definition": "alpha1入口の読み・値規則、裁定例、確定した席の見本を対象とする。alpha2/core0.2固有の読み、record以降の観測、IO/import/address/streamは対象外。",
+      "authority": [
+        "formal-document",
+        "ruling"
+      ],
+      "observation_schema": "observation-v1",
+      "definition_sha256": "d9018fa3fe7a49ad6d4c8af0e6201c673950a08b315218a2ad6d9dff796e9829",
+      "authority_origins": [
+        {
+          "ref": "sign-main-8335f53",
+          "generation": "alpha1",
+          "path": "alpha1/docs/value_spec.md",
+          "lines": [
+            93,
+            100
+          ],
+          "blob_sha": "5e34aa7ec4ccc6576cc5ba3fdaa3e90464d8de2b",
+          "excerpt_sha256": "f9c8dd5d32cc5f6b508f4cbcf9057aaa2b0fa127c58d771dd114a2e8b0c0557a",
+          "date": null,
+          "transform": "extracted",
+          "transform_note": "V6比べ",
+          "verified": "static"
+        },
+        {
+          "ref": "sign-main-8335f53",
+          "generation": "documents",
+          "path": "documents/ja-jp/guide/list_cheat_sheet.md",
+          "lines": [
+            15,
+            16
+          ],
+          "blob_sha": "25f8321e085831d24a4f9eb510117ff7fa4ce18f",
+          "excerpt_sha256": "b2c601022351ee1e3727078bbefb63cb557537db4c528c8e593c9f74bc881dbf",
+          "date": "2026-12-25",
+          "transform": "extracted",
+          "transform_note": "list cheat sheetの確定・実測行",
+          "verified": "static"
+        },
+        {
+          "ref": "discussion-308",
+          "generation": "ruling",
+          "path": null,
+          "lines": null,
+          "blob_sha": null,
+          "excerpt_sha256": null,
+          "date": "2026-12-25",
+          "transform": "whitespace-adjusted",
+          "transform_note": "Discussion #308 の裁定例を転記。中置演算子の空白を補った。",
+          "verified": "static"
+        }
+      ]
+    },
+    "read-alpha2-core02-v1": {
+      "version": "1",
+      "definition": "alpha2/core0.2系の空白2つ以上、比較、空白1つの相対順を観測する。普遍的な読みとは呼ばない。notice要否は対象外として別ruleで未確定に残す。",
+      "authority": [
+        "formal-document",
+        "implementation-measurement"
+      ],
+      "observation_schema": "observation-v1",
+      "definition_sha256": "b4cc639d48e317bddccbc61b6e951d4d5b3f6f0f16e0f7e5bd0ff7895d98c4cf",
+      "authority_origins": [
+        {
+          "ref": "sign-main-8335f53",
+          "generation": "documents",
+          "path": "documents/ja-jp/impl/syntax/operator_table.md",
+          "lines": [
+            345,
+            345
+          ],
+          "blob_sha": "145356d2eeed64c2a3d1619c461ff59a25e9b6b5",
+          "excerpt_sha256": "177564cbdcb39db655c31c944dec3c1192d77f2e250f2596fe9b69ef241f13b2",
+          "date": null,
+          "transform": "extracted",
+          "transform_note": "段10〜12は利用者の決め",
+          "verified": "static"
+        }
+      ]
+    }
+  },
+  "required": {
+    "cross-v1": [
+      {
+        "case_id": "C1",
+        "item": "value"
+      },
+      {
+        "case_id": "D1",
+        "item": "value"
+      },
+      {
+        "case_id": "L1",
+        "item": "value"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "C1",
+      "source": "0 < 5",
+      "source_sha256": "6664037aa734ce174278de4bb97ba9c227d05f122c4636ca8f7faf0be5825d8b",
+      "copy_tier": "short-excerpt",
+      "original_record": null,
+      "origin": {
+        "ref": "sign-main-8335f53",
+        "generation": "alpha1",
+        "path": "alpha1/javascript/test/interpret.test.js",
+        "lines": [
+          91,
+          92
+        ],
+        "blob_sha": "4f10cfa4c02cac9a194187869fdf2b31779e0387",
+        "excerpt_sha256": "dd3b7f3f49afaae7e4cac5a5904ddb342f95328d0632adb267c41d0283802d4e",
+        "date": "2026-10-27",
+        "transform": "shortened",
+        "transform_note": "STD 7行を除外",
+        "verified": "static"
+      },
+      "rules": [
+        {
+          "scope": "cross-v1",
+          "item": "value",
+          "status": "current",
+          "decision": "decided",
+          "authority": [
+            "formal-document"
+          ],
+          "origins": [
+            {
+              "ref": "sign-main-8335f53",
+              "generation": "alpha1",
+              "path": "alpha1/docs/value_spec.md",
+              "lines": [
+                93,
+                100
+              ],
+              "blob_sha": "5e34aa7ec4ccc6576cc5ba3fdaa3e90464d8de2b",
+              "excerpt_sha256": "f9c8dd5d32cc5f6b508f4cbcf9057aaa2b0fa127c58d771dd114a2e8b0c0557a",
+              "date": null,
+              "transform": "extracted",
+              "transform_note": "V6比べ",
+              "verified": "static"
+            }
+          ],
+          "inherit_case_origin": false,
+          "coverage": [
+            "V6",
+            "zero-witness"
+          ],
+          "why": "比較成功時は左辺の0が値として返り、0は偽ではない。",
+          "expect": {
+            "values": [
+              {
+                "type": "int",
+                "value": "0"
+              }
+            ]
+          }
+        }
+      ],
+      "supersedes": [],
+      "license_status": "unconfirmed"
+    },
+    {
+      "id": "D1",
+      "source": "2 * (3 + (3 < 2))",
+      "source_sha256": "9012610a3434e98eca578d8f886371fb203224b4ae461b0107399e639577795c",
+      "copy_tier": "ruling-transcription",
+      "original_record": "2*(3+(3<2))=6",
+      "origin": {
+        "ref": "discussion-308",
+        "generation": "ruling",
+        "path": null,
+        "lines": null,
+        "blob_sha": null,
+        "excerpt_sha256": null,
+        "date": "2026-12-25",
+        "transform": "whitespace-adjusted",
+        "transform_note": "Discussion #308 の裁定例を転記。中置演算子の空白を補った。",
+        "verified": "static"
+      },
+      "rules": [
+        {
+          "scope": "cross-v1",
+          "item": "value",
+          "status": "current",
+          "decision": "decided",
+          "authority": [
+            "ruling"
+          ],
+          "origins": [],
+          "inherit_case_origin": true,
+          "coverage": [
+            "unit-absorption",
+            "non-distributivity-pair"
+          ],
+          "why": "!_が混ざる式を分配してはいけないことを示す対の一方。",
+          "expect": {
+            "values": [
+              {
+                "type": "int",
+                "value": "6"
+              }
+            ]
+          }
+        }
+      ],
+      "supersedes": [],
+      "license_status": "unconfirmed"
+    },
+    {
+      "id": "L1",
+      "source": "[1 2] [3 4]",
+      "source_sha256": "dcbc91e9ce9b46ff6682da994e3b685ab987ce754c5192636d5e45d8865344db",
+      "copy_tier": "short-excerpt",
+      "original_record": null,
+      "origin": {
+        "ref": "sign-main-8335f53",
+        "generation": "documents",
+        "path": "documents/ja-jp/guide/list_cheat_sheet.md",
+        "lines": [
+          15,
+          16
+        ],
+        "blob_sha": "25f8321e085831d24a4f9eb510117ff7fa4ce18f",
+        "excerpt_sha256": "b2c601022351ee1e3727078bbefb63cb557537db4c528c8e593c9f74bc881dbf",
+        "date": "2026-12-25",
+        "transform": "extracted",
+        "transform_note": "list cheat sheetの確定・実測行",
+        "verified": "static"
+      },
+      "rules": [
+        {
+          "scope": "cross-v1",
+          "item": "value",
+          "status": "current",
+          "decision": "decided",
+          "authority": [
+            "formal-document"
+          ],
+          "origins": [],
+          "inherit_case_origin": true,
+          "coverage": [
+            "seat",
+            "seq"
+          ],
+          "why": "器同士の並びが平らな4要素として観測される席の見本。",
+          "expect": {
+            "values": [
+              {
+                "type": "seq",
+                "items": [
+                  {
+                    "type": "int",
+                    "value": "1"
+                  },
+                  {
+                    "type": "int",
+                    "value": "2"
+                  },
+                  {
+                    "type": "int",
+                    "value": "3"
+                  },
+                  {
+                    "type": "int",
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "supersedes": [],
+      "license_status": "unconfirmed"
+    },
+    {
+      "id": "B1",
+      "source": "1 2  3 < 4",
+      "source_sha256": "2e279c43b0734d13f6e731f83327711316739f42838a18440a03195a268f68cc",
+      "copy_tier": "short-excerpt",
+      "original_record": "1 2  3 < 4",
+      "origin": {
+        "ref": "sign-main-8335f53",
+        "generation": "alpha2",
+        "path": "alpha2/README.md",
+        "lines": [
+          49,
+          49
+        ],
+        "blob_sha": "d98efaf90973a160b90c952daf350aa5ce587d5f",
+        "excerpt_sha256": "b2a0f6d46aa9d72b8aea47201349210d9e54110198effea0cbf14b13cf9b1dbe",
+        "date": null,
+        "transform": "extracted",
+        "transform_note": "alpha2 READMEの例から左辺を抽出",
+        "verified": "static"
+      },
+      "rules": [
+        {
+          "scope": "read-alpha2-core02-v1",
+          "item": "grouping",
+          "status": "draft",
+          "decision": "undecided",
+          "authority": [
+            "formal-document",
+            "implementation-measurement"
+          ],
+          "origins": [
+            {
+              "ref": "sign-main-8335f53",
+              "generation": "documents",
+              "path": "documents/ja-jp/impl/syntax/operator_table.md",
+              "lines": [
+                345,
+                345
+              ],
+              "blob_sha": "145356d2eeed64c2a3d1619c461ff59a25e9b6b5",
+              "excerpt_sha256": "177564cbdcb39db655c31c944dec3c1192d77f2e250f2596fe9b69ef241f13b2",
+              "date": null,
+              "transform": "extracted",
+              "transform_note": "段10〜12は利用者の決め",
+              "verified": "static"
+            }
+          ],
+          "inherit_case_origin": false,
+          "coverage": [
+            "two-spaces",
+            "tier10-12"
+          ],
+          "why": "空白2つの読みはalpha2/core0.2系として観測するが、関係観測の対照caseと値観測が固まるまで期待値を置かない。未確定理由は意味論ではなく観測形式の未整備である。"
+        },
+        {
+          "scope": "read-alpha2-core02-v1",
+          "item": "notice",
+          "status": "draft",
+          "decision": "undecided",
+          "authority": [
+            "discussion-question"
+          ],
+          "origins": [
+            {
+              "ref": "discussion-308",
+              "generation": "ruling",
+              "path": null,
+              "lines": null,
+              "blob_sha": null,
+              "excerpt_sha256": null,
+              "date": null,
+              "transform": "extracted",
+              "transform_note": "Discussion #308 A4未回答",
+              "verified": "static"
+            }
+          ],
+          "inherit_case_origin": false,
+          "coverage": [
+            "A4"
+          ],
+          "why": "空白2つで括りや値が変わる場合の知らせ要否は未回答。"
+        }
+      ],
+      "supersedes": [],
+      "license_status": "unconfirmed"
+    },
+    {
+      "id": "U2",
+      "source": "sub : x y ? x - y\nsub !_ 1 2",
+      "source_sha256": "7ac5d058e552eab30ae6e38d6417a335dd129a63b7840ccf140fdc3cd944ebb6",
+      "copy_tier": "short-excerpt",
+      "original_record": null,
+      "origin": {
+        "ref": "sign-main-8335f53",
+        "generation": "alpha1",
+        "path": "alpha1/javascript/test/interpret.test.js",
+        "lines": [
+          77,
+          77
+        ],
+        "blob_sha": "4f10cfa4c02cac9a194187869fdf2b31779e0387",
+        "excerpt_sha256": "43f47234430bcc0baee1eca308f1769b762993c0432e3ad5a79b19757491d9b3",
+        "date": null,
+        "transform": "extracted",
+        "transform_note": "STD付き原入力から必要行を抽出。短縮sourceの等価性はadapterで実行確認する",
+        "verified": "static"
+      },
+      "rules": [
+        {
+          "scope": "cross-v1",
+          "item": "refusal",
+          "status": "draft",
+          "decision": "undecided",
+          "authority": [
+            "implementation-measurement"
+          ],
+          "origins": [],
+          "inherit_case_origin": true,
+          "coverage": [
+            "void-written",
+            "cross-generation-diagnostic"
+          ],
+          "why": "alpha1内ではvoid-written拒否として観測できるが、世代横断の診断契約は未確定。"
+        }
+      ],
+      "supersedes": [],
+      "license_status": "unconfirmed"
+    }
+  ],
+  "schema_sha256": "4ec93479e6a728a0fcb92f239dea08a16114b2b41bb7828b5c9f174db0b55ca2",
+  "gates": {
+    "alpha1-gate": {
+      "claim": "alpha1 adapterがcross-v1必須項目を記録する",
+      "required_scopes": [
+        "cross-v1"
+      ],
+      "mode": "record"
+    },
+    "sign-c-cross-v1": {
+      "claim": "sign-cがcross-v1必須項目を通過する",
+      "required_scopes": [
+        "cross-v1"
+      ],
+      "mode": "pass"
+    }
+  }
+}

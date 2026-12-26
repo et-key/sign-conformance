@@ -1,0 +1,15 @@
+{
+  "kind": "comparator-mutation-tests",
+  "version": "1",
+  "principle": "構造だけが正しい。比較器は値の近さではなく、順序、項目、scope定義、archivedの扱いまで含めた構造で判定する。",
+  "cases": [
+    {"id": "CMP01", "title": "values順序入れ替えはfail", "expected": "fail"},
+    {"id": "CMP02", "title": "refusal行違いはfail", "expected": "fail"},
+    {"id": "CMP03", "title": "必須entry欠落はnot-passed", "expected": "not-passed"},
+    {"id": "CMP04", "title": "archived ruleを評価してfailにしない", "expected": "ignore"},
+    {"id": "CMP05", "title": "scope定義ハッシュ不一致resultはreject", "expected": "reject"},
+    {"id": "CMP06", "title": "未知case entryはreject", "expected": "reject"},
+    {"id": "CMP07", "title": "outcome okなのにvalues nullはreject", "expected": "reject"},
+    {"id": "CMP08", "title": "values欠測と空配列を区別する", "expected": "distinct"}
+  ]
+}
